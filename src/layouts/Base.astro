@@ -1,0 +1,20 @@
+---
+import '../styles/tokens.css';
+import '../styles/site.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+const { title = 'Janes Jeans' } = Astro.props;
+---
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Denim that gets better with you." />
+    <title>{title}</title>
+  </head>
+  <body>
+    <Header />
+    <main class="site-main"><slot /></main>
+    <Footer />
+  </body>
+</html>

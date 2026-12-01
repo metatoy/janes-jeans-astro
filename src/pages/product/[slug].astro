@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { allProducts, copy, money } from '../../lib/data.js';
+
+export function getStaticPaths() {
+  return allProducts.map((p) => ({ params: { slug: p.slug }, props: { product: p } }));
+}
+const { product } = Astro.props;
+const related = allProducts.filter((p) => p.slug !== product.slug).slice(0, 3);
+const t = copy.product;
+---
+<Base title={product.name}>
+  <div class="product">
+    <div class="product-media">
+      <img src={`/assets/products/${product.image}.svg`} alt={product.name} width="600" height="750" />
+    </div>
+    <div>
+      <h1>{product.name}</h1>
+      <p class="price">{money(product.priceCents)}{product.badge ? <span class="badge">{product.badge}</span> : null}</p>
+      <p>{product.summary}</p>
+      <h2>{t.sizeLabel}</h2>
+      <ul class="chips">
+        {product.sizes.map((s) => <li>{s}</li>)}
+      </ul>
+      <p>{t.sizeHelp}</p>
+      <p><a class="btn btn-primary" href="/shop/">{t.addToCart}</a><a class="btn btn-secondary" href="/shop/">{t.buyNow}</a></p>
+      <details open>
+        <summary>{t.tabs.details}</summary>
+        <p>{product.fit} fit. {product.wash} wash. Sizes {product.sizes[0]} to {product.sizes[product.sizes.length - 1]}.</p>
+      </details>
+      <details>
+        <summary>{t.tabs.care}</summary>
+        <p>{t.careBody}</p>
+      </details>
+    </div>
+  </div>
+  <h2>You may also like</h2>
+  <div class="product-grid">
+    {related.map((p) => <ProductCard product={p} />)}
+  </div>
+</Base>

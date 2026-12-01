@@ -1,0 +1,9 @@
+---
+import { nav } from '../lib/data.js';
+---
+<header class="site-header">
+  <a href="/"><img src="/assets/logo.svg" alt="Janes Jeans" width="160" height="36" /></a>
+  <nav aria-label="Main">
+    {nav.primary.map((item) => <a href={item.href}>{item.label}</a>)}
+  </nav>
+</header>

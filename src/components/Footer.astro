@@ -1,0 +1,16 @@
+---
+import { nav } from '../lib/data.js';
+---
+<footer class="site-footer">
+  <div class="footer-cols">
+    {nav.footer.map((col) => (
+      <div>
+        <h4>{col.heading}</h4>
+        <ul>
+          {col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <p class="legal">© 2026 Janes Jeans. A fictional store.</p>
+</footer>

@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { copy, pageCount, productsOnPage, shopHref } from '../../lib/data.js';
+
+export function getStaticPaths() {
+  const pages = pageCount();
+  return Array.from({ length: pages }, (_, i) => ({
+    params: { page: i === 0 ? undefined : `page/${i + 1}` },
+    props: { n: i + 1 },
+  }));
+}
+const { n } = Astro.props;
+const pages = pageCount();
+---
+<Base title="Shop">
+  <h1>{copy.shop.title}</h1>
+  <div class="product-grid">
+    {productsOnPage(n).map((p) => <ProductCard product={p} />)}
+  </div>
+  <div class="pager">
+    {n > 1 ? <a href={shopHref(n - 1)}>Previous</a> : null}
+    <span>Page {n} of {pages}</span>
+    {n < pages ? <a href={shopHref(n + 1)}>Next</a> : null}
+  </div>
+</Base>

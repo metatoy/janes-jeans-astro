@@ -1,0 +1,11 @@
+---
+import { copy } from '../lib/data.js';
+const h = copy.hero;
+---
+<section class="hero">
+  <p class="eyebrow">{h.eyebrow}</p>
+  <h1>{h.headline}</h1>
+  <p class="sub">{h.subhead}</p>
+  <a href="/shop/" class="btn btn-primary">{h.primaryCta}</a>
+  <a href="/lookbook/" class="btn btn-secondary">{h.secondaryCta}</a>
+</section>

@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { copy } from '../lib/data.js';
+---
+<Base title="About">
+  <article class="post-body">
+    <h1>{copy.about.title}</h1>
+    <p>{copy.about.body}</p>
+  </article>
+</Base>
