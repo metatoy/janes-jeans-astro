@@ -7,7 +7,6 @@ const featured = allProducts.slice(0, 4);
 const fresh = allProducts.filter((p) => p.badge === 'new wash').slice(0, 4);
 ---
 <Base title="Janes Jeans">
-  <Hero />
   <h2>{copy.sections.featuredTitle}</h2>
   <div class="product-grid">
     {featured.map((p) => <ProductCard product={p} />)}
