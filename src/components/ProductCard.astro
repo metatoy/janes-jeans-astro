@@ -10,5 +10,4 @@ const { product } = Astro.props;
     <h3 class="card-title">{product.name}</h3>
   </a>
   <p class="card-meta">{product.fit} · {product.wash}</p>
-  <p class="card-price">{money(product.priceCents)}{product.badge ? <span class="badge">{product.badge}</span> : null}</p>
 </article>
